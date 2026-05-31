@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Reconciliation & Audit Report</title>
+    <style>
+        :root {
+            --navy-dark: #1B365D;
+            --navy-light: #F0F4F8;
+            --accent-blue: #4A90E2;
+            --text-dark: #2D3748;
+            --text-muted: #6F7985;
+            --border-light: #E2E8F0;
+            --zebra-bg: #F7FAFC;
+            --alert-red-bg: #FCE8E6;
+            --alert-red-text: #C5221F;
+            --success-green-bg: #E6F4EA;
+            --success-green-text: #137333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--text-dark);
+            background-color: skyblue;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .report-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--navy-dark);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--navy-dark);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: var(--accent-blue);
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            row-gap: 8px;
+            margin-bottom: 35px;
+            font-size: 14px;
+        }
+
+        .meta-label {
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .meta-value.subject {
+            font-weight: 700;
+            color: var(--navy-dark);
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--navy-dark);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .kpi-card {
+            background-color: var(--zebra-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .kpi-card.alert {
+            background-color: var(--alert-red-bg);
+            border-color: #FAD2CC;
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .kpi-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--navy-dark);
+        }
+
+        .kpi-card.alert .kpi-value {
+            color: var(--alert-red-text);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: var(--navy-dark);
+            color: #FFFFFF;
+            font-weight: 600;
+            padding: 12px 16px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background-color: var(--zebra-bg);
+        }
+
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .status-badge.success {
+            background-color: var(--success-green-bg);
+            color: var(--success-green-text);
+        }
+
+        .status-badge.danger {
+            background-color: var(--alert-red-bg);
+            color: var(--alert-red-text);
+        }
+
+        .text-danger {
+            color: var(--alert-red-text);
+            font-weight: 600;
+        }
+        
+        .row-alert td {
+            background-color: var(--alert-red-bg) !important;
+        }
+        
+        .row-total td {
+            font-weight: 700;
+            border-top: 2px solid var(--navy-dark);
+            border-bottom: 2px double var(--navy-dark);
+            background-color: #FFFFFF !important;
+        }
+
+        ul, ol { padding-left: 20px; }
+        li { font-size: 15px; margin-bottom: 12px; }
+        li strong { color: var(--navy-dark); }
+
+        /* Document Image Styles */
+        .evidence-container {
+            margin-top: 8px;
+        }
+        
+        .evidence-img {
+            display: block;
+            max-width: 120px;
+            height: auto;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            padding: 2px;
+            background-color: #fff;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .evidence-img:hover {
+            transform: scale(1.05);
+        }
+
+        .img-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 70px;
+            background-color: #F1F3F4;
+            border: 1px dashed #A1A8B3;
+            border-radius: 4px;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-style: italic;
+            text-align: center;
+            padding: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .report-container { padding: 20px; }
+            .meta-grid { grid-template-columns: 1fr; row-gap: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="report-container">
+        <header>
+            <h1>AGABU FOUNDATION FINANCIAL RECONCILIATION</h1>
+            <div class="subtitle">Estate of Late Agabu Alfred Account Verification and Deficit Analysis</div>
+        </header>
+
+        <div class="meta-grid">
+            <div class="meta-label">TO:</div>
+            <div class="meta-value">Sons and Daughters of Late Agabu Alfred</div>
+            <div class="meta-label">FROM:</div>
+            <div class="meta-value">Family Group Administrators</div>
+            <div class="meta-label">DATE:</div>
+            <div class="meta-value">May 31, 2026</div>
+            <div class="meta-label">SUBJECT:</div>
+            <div class="meta-value subject">Estate of Late Agabu Alfred Account Reconciliation and Variance Analysis</div>
+        </div>
+
+        <section>
+            <h2>1. Executive Summary</h2>
+            <p>An internal financial review was conducted on the Estate of Late Agabu Alfred Account ledger to cross-verify tracked internal receipts against actual bank statements. While the general ledger tracks total internal inflows of 58,300,000 UGX and total expenditures of 7,905,000 UGX, a serious discrepancies matrix was flagged during data validation with the confirmed bank records.</p>
+            
+            <div class="kpi-container">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Funds Received</div>
+                    <div class="kpi-value">58,300,000 UGX</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Funds Spent</div>
+                    <div class="kpi-value">7,905,000 UGX</div>
+                </div>
+                <div class="kpi-card alert">
+                    <div class="kpi-label">Unreconciled Deficit</div>
+                    <div class="kpi-value">(858,502) UGX</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Core Financial Metrics (Dashboard Summary)</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric Description</th>
+                            <th class="text-right">Amount (UGX)</th>
+                            <th>Reference / Source Document</th>
+                            <th class="text-center">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Book Balance (Calculated)</td>
+                            <td class="text-right">50,395,000</td>
+                            <td>Internal General Ledger</td>
+                            <td class="text-center"><span class="status-badge success">Matching Records</span></td>
+                        </tr>
+                        <tr>
+                            <td>Actual Bank Balance</td>
+                            <td class="text-right">49,536,498</td>
+                            <td>Bank Statement</td>
+                            <td class="text-center"><span class="status-badge success">Confirmed Statement</span></td>
+                        </tr>
+                        <tr class="row-alert">
+                            <td><strong>Unreconciled Variance</strong></td>
+                            <td class="text-right text-danger">-858,502</td>
+                            <td>Reconciliation Report</td>
+                            <td class="text-center"><span class="status-badge danger">Requires Investigation</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Detailed Transaction Ledger</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th class="text-right">Received (UGX)</th>
+                            <th class="text-right">Spent (UGX)</th>
+                            <th>Evidence Reference</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Opening Balance</td>
+                            <td class="text-right">50,000,000</td>
+                            <td class="text-right">-</td>
+                            <td>
+                                <span class="text-danger">Bank Statement (Missing)</span>
+                                <div class="evidence-container">
+                                    <div class="img-placeholder">No Image Available</div>
+                                </div>
+                            </td>
+                            <td>Opening balance from GOU(As per Maxwell)</td>
+                        </tr>
+                        <tr>
+                            <td>Pending Received</td>
+                            <td class="text-right">1,300,000</td>
+                            <td class="text-right">-</td>
+                            <td>
+                                <span class="text-danger">Bank Statement (Missing)</span>
+                                <div class="evidence-container">
+                                    <div class="img-placeholder">No Image Available</div>
+                                </div>
+                            </td>
+                            <td>Pending Balance (As per Maxwell)</td>
+                        </tr>
+                        <tr>
+                            <td>Pension Received</td>
+                            <td class="text-right">7,000,000</td>
+                            <td class="text-right">-</td>
+                            <td>
+                                <span class="text-danger">Bank Statement (Missing)</span>
+                                <div class="evidence-container">
+                                    <div class="img-placeholder">No Image Available</div>
+                                </div>
+                            </td>
+                            <td>Pension Arrears (As per Maxwell)</td>
+                        </tr>
+                        <tr>
+                            <td>Processing Fee (Personnel/Auditor/HR)</td>
+                            <td class="text-right">-</td>
+                            <td class="text-right">6,020,000</td>
+                            <td>
+                                <span>Centenary Bank Deposit Slip</span>
+                                <div class="evidence-container">
+                                    <img src="Invoice001.png" alt="Centenary Bank Deposit Slip 6,020,000 UGX" class="evidence-img">
+                                </div>
+                            </td>
+                            <td>Paid to Personnel</td>
+                        </tr>
+                        <tr>
+                            <td>Hospital- Paid to Victor</td>
+                            <td class="text-right">-</td>
+                            <td class="text-right">140,000</td>
+                            <td>
+                                <span>Centenary Bank Deposit Slip</span>
+                                <div class="evidence-container">
+                                    <img src="Invoice002.png" alt="Centenary Bank Deposit Slip 140,000 UGX" class="evidence-img">
+                                </div>
+                            </td>
+                            <td>Hospital Facilitation (Arua Hospital)</td>
+                        </tr>
+                        <tr>
+                            <td>Bridget Fees Balance</td>
+                            <td class="text-right">-</td>
+                            <td class="text-right">1,350,000</td>
+                            <td>
+                                <span>Centenary Bank Deposit Slip</span>
+                                <div class="evidence-container">
+                                    <img src="Invoice003.png" alt="Centenary Bank Deposit Slip 1,350,000 UGX" class="evidence-img">
+                                </div>
+                            </td>
+                            <td>School fees for Bridget</td>
+                        </tr>
+                        <tr>
+                            <td>Budget for Meeting (Robu and Lici)</td>
+                            <td class="text-right">-</td>
+                            <td class="text-right">350,000</td>
+                            <td>
+                                <span>Centenary Mobile Alert / SMS</span>
+                                <div class="evidence-container">
+                                    <img src="Invoice004.png" alt="Centenary Transaction SMS Alert 350,000 UGX" class="evidence-img">
+                                </div>
+                            </td>
+                            <td>Meeting Lici & Robu</td>
+                        </tr>
+                        <tr>
+                            <td>Bank Charges</td>
+                            <td class="text-right">-</td>
+                            <td class="text-right">45,000</td>
+                            <td>
+                                <span>Bank Statement</span>
+                                <div class="evidence-container">
+                                    <div class="img-placeholder">No Image Available</div>
+                                </div>
+                            </td>
+                            <td> Total Bank charges (Not actual to verfy of Bank Statment)</td>
+                        </tr>
+                        <tr class="row-total">
+                            <td>Total Summary</td>
+                            <td class="text-right">58,300,000</td>
+                            <td class="text-right">7,905,000</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Key Findings &amp; Audit Vulnerabilities</h2>
+            <ul>
+                <li><strong>Missing Receipt Verification:</strong> The three primary cash inflows totaling 58,300,000 UGX are flagged with a <span class="text-danger">"Bank Statement (Missing)"</span> status.</li>
+                <li><strong>Unexplained Cash Deficit:</strong> There is a definitive physical cash deficit of <strong>858,502 UGX</strong> between book projections and validated bank statements.</li>
+            </ul>
+        </section>
+
+        <section style="margin-bottom: 0;">
+            <h2>5. Recommended Action Plan</h2>
+            <ol>
+                <li><strong>Retrieve Historical Statement Archives:</strong> Secure official printouts to retroactively provide receipt verification logs.</li>
+            
+            </ol>
+        </section>
+    </div>
+
+</body>
+</html>
